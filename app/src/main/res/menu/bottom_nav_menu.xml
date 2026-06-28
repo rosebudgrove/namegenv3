@@ -1,17 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:android="http://schemas.android.com/apk/res/android">
-    <menu>
-        <item
-            android:id="@+id/navigation_home"
-            android:icon="@drawable/ic_home"
-            android:title="@string/title_home" />
-        <item
-            android:id="@+id/navigation_vault"
-            android:icon="@android:drawable/ic_menu_save"
-            android:title="@string/title_vault" />
-        <item
-            android:id="@+id/navigation_premium"
-            android:icon="@android:drawable/star_on"
-            android:title="@string/title_premium" />
-    </menu>
-</resources>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/navigation_home"
+        android:icon="@drawable/ic_home"
+        android:title="@string/title_home" />
+    <item
+        android:id="@+id/navigation_vault"
+        android:icon="@android:drawable/ic_menu_save"
+        android:title="@string/title_vault" />
+    <item
+        android:id="@+id/navigation_premium"
+        android:icon="@android:drawable/star_on"
+        android:title="@string/title_premium" />
+</menu>
