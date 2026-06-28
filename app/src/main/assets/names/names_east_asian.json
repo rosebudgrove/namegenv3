@@ -1,0 +1,24 @@
+{
+  "locale": "East Asian",
+  "real_names": {
+    "male": ["Hiroto", "Ren", "Min-jun", "Ji-hun", "Zexuan", "Yifan", "Kaito", "Souta", "Haruto", "Kenji"],
+    "female": ["Sakura", "Mei", "Seo-yeon", "Ji-woo", "Xinyi", "Ziyan", "Yua", "Hina", "Aoi", "Yuna"],
+    "nonbinary": ["Haru", "Ji-min", "Ren", "Xing", "Hikaru"]
+  },
+  "surnames": ["Sato", "Suzuki", "Takahashi", "Kim", "Lee", "Park", "Wang", "Li", "Zhang", "Chen"],
+  "procedural_roots": {
+    "prefixes": ["Hir", "Ka", "Sou", "Har", "Ken", "Sak", "Se", "Ji", "Xin", "Zi"],
+    "middles": ["o", "i", "u", "to", "ta", "ku", "o", "yi", "ya", "mi"],
+    "suffixes": ["to", "to", "ta", "to", "ji", "ra", "yeon", "woo", "yi", "yan"]
+  },
+  "meanings": {
+    "Hiroto": "Great flight, vast support (Japanese origin)",
+    "Ren": "Lotus, love (East Asian origin)",
+    "Min-jun": "Quick-witted, handsome, gentle",
+    "Sakura": "Cherry blossom (Symbol of renewal)",
+    "Mei": "Beautiful, plum blossom",
+    "Sato": "Helpful wisteria (Common Japanese surname)",
+    "Kim": "Gold, metal (Common Korean surname)",
+    "Chen": "Morning, vast, state"
+  }
+}

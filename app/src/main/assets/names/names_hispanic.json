@@ -1,0 +1,24 @@
+{
+  "locale": "Hispanic",
+  "real_names": {
+    "male": ["Alejandro", "Mateo", "Santiago", "Sebastian", "Diego", "Nicolas", "Carlos", "Luis", "Javier", "Manuel"],
+    "female": ["Sofia", "Valentina", "Camila", "Isabella", "Mariana", "Lucia", "Elena", "Gabriela", "Victoria", "Catalina"],
+    "nonbinary": ["Cruz", "Angel", "Ariel", "Guadalupe", "Rene"]
+  },
+  "surnames": ["Rodriguez", "Gonzalez", "Hernandez", "Lopez", "Martinez", "Perez", "Gomez", "Sanchez", "Diaz", "Vasquez"],
+  "procedural_roots": {
+    "prefixes": ["Ale", "Mat", "San", "Seb", "Die", "Nic", "Sof", "Val", "Cam", "Isa"],
+    "middles": ["jan", "te", "tia", "as", "go", "co", "fi", "len", "mi", "bel"],
+    "suffixes": ["dro", "o", "go", "tian", "las", "a", "tina", "la", "la", "na"]
+  },
+  "meanings": {
+    "Alejandro": "Defender of mankind (Spanish variant of Alexander)",
+    "Mateo": "Gift of God (Spanish form of Matthew)",
+    "Santiago": "Saint James (Patron saint of Spain)",
+    "Sofia": "Wisdom",
+    "Valentina": "Strong, healthy, and brave",
+    "Camila": "Young ceremonial attendant",
+    "Rodriguez": "Son of Rodrigo (Famous ruler)",
+    "Sanchez": "Son of Sancho (Sacred, holy)"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "locale": "US Cities & Places",
+  "real_names": {
+    "male": [
+      "Abbeville", "Adamsville", "Addison", "Akron", "Alabaster", "Albertville", "Alexander City", "Alexandria", "Aliceville",
+      "Andalusia", "Anniston", "Arab", "Ardmore", "Argo", "Ariton", "Arley", "Ashford", "Ashland", "Ashville", "Athens",
+      "Atmore", "Attalla", "Auburn", "Autaugaville", "Avon", "Babbie", "Baileyton", "Banks", "Bay Minette", "Bayou La Batre",
+      "Bear Creek", "Beatrice", "Beaverton", "Belk", "Benton", "Berry", "Bessemer", "Billingsley", "Birmingham"
+    ],
+    "female": [
+      "Abbeville", "Adamsville", "Addison", "Akron", "Alabaster", "Albertville", "Alexander City", "Alexandria", "Aliceville",
+      "Andalusia", "Anniston", "Arab", "Ardmore", "Argo", "Ariton", "Arley", "Ashford", "Ashland", "Ashville", "Athens",
+      "Atmore", "Attalla", "Auburn", "Autaugaville", "Avon", "Babbie", "Baileyton", "Banks", "Bay Minette", "Bayou La Batre",
+      "Bear Creek", "Beatrice", "Beaverton", "Belk", "Benton", "Berry", "Bessemer", "Billingsley", "Birmingham"
+    ],
+    "nonbinary": [
+      "Abbeville", "Adamsville", "Addison", "Akron", "Alabaster", "Albertville", "Alexander City", "Alexandria", "Aliceville",
+      "Andalusia", "Anniston", "Arab", "Ardmore", "Argo", "Ariton", "Arley", "Ashford", "Ashland", "Ashville", "Athens",
+      "Atmore", "Attalla", "Auburn", "Autaugaville", "Avon", "Babbie", "Baileyton", "Banks", "Bay Minette", "Bayou La Batre",
+      "Bear Creek", "Beatrice", "Beaverton", "Belk", "Benton", "Berry", "Bessemer", "Billingsley", "Birmingham"
+    ]
+  },
+  "surnames": [
+    "City", "Town", "Heights", "Valley", "Springs", "Falls", "Creek", "Junction", "River", "Lake", "Mountain"
+  ],
+  "procedural_roots": {
+    "prefixes": [
+      "North", "South", "East", "West", "New", "Old", "Mount", "Fort", "Port", "Lake", "Oak", "Pine", "Cedar", "Glen"
+    ],
+    "middles": [
+      "field", "wood", "ston", "land", "ford", "port", "ton", "burg", "boro", "ville", "creek", "brook"
+    ],
+    "suffixes": [
+      " Springs", " Valley", " Falls", " Creek", " River", " Junction", " Center", " Lake", " Mountain", " City"
+    ]
+  },
+  "meanings": {
+    "Abbeville": "Place name referring to Abbots Town / Abbots Estate",
+    "Birmingham": "Place name referring to the Homestead of Beorma's People",
+    "Anniston": "US Place name derived from Annie's Town",
+    "Auburn": "Place name meaning moderately brown or reddish-brown woodland",
+    "Alabaster": "Place name referring to the white translucent gypsum mineral quarries",
+    "Alexandria": "Place name meaning Defender of Men, named after Alexander",
+    "Bessemer": "Named after Henry Bessemer, inventor of the steel manufacturing process"
+  }
+}

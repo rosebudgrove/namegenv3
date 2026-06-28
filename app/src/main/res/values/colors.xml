@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Mode Colors (Default) -->
+    <color name="primary">#00F2FE</color>
+    <color name="onPrimary">#000000</color>
+    <color name="secondary">#4FACFE</color>
+    <color name="onSecondary">#000000</color>
+    <color name="background">#090A0F</color>
+    <color name="onBackground">#FFFFFF</color>
+    <color name="surface">#12141D</color>
+    <color name="onSurface">#E2E8F0</color>
+    <color name="surfaceVariant">#1A1C28</color>
+    <color name="onSurfaceVariant">#A0AEC0</color>
+    <color name="outline">#2D3748</color>
+    <color name="error">#FF5555</color>
+    <color name="onError">#FFFFFF</color>
+    
+    <!-- Accent colors -->
+    <color name="gold">#F1C40F</color>
+    <color name="dark_gold">#D4AC0D</color>
+    <color name="glass_white">#1AFFFFFF</color>
+    <color name="glass_border">#1AFFFFFF</color>
+    <color name="card_locked">#1F2029</color>
+</resources>

@@ -1,0 +1,25 @@
+{
+  "locale": "Creole French",
+  "real_names": {
+    "male": ["Cordrique", "Jean-Marie", "Dieudonne", "Luc", "Jocelyn", "Frantz", "Maxime", "Toussaint", "Kenson", "Rodney"],
+    "female": ["Fabienne", "Elodie", "Katia", "Yolande", "Nathalie", "Clermise", "Marise", "Roseline", "Widline", "Myrlande"],
+    "nonbinary": ["Claude", "Dominique", "Rene", "Valery", "Dany"]
+  },
+  "surnames": ["Pierre", "Jean", "Baptiste", "Augustin", "Hyppolite", "Destine", "Francois", "Charles", "Chery", "Joseph"],
+  "procedural_roots": {
+    "prefixes": ["Cord", "Dieu", "Joc", "Ken", "Fab", "Nat", "Ros", "Cler", "Myr", "Tou"],
+    "middles": ["dri", "don", "e", "bi", "ha", "li", "se", "lan", "sa", "jo"],
+    "suffixes": ["que", "ne", "ne", "son", "enne", "die", "se", "de", "aint", "ette"]
+  },
+  "meanings": {
+    "Cordrique": "Hyper-unique blend of Cord and Rique (French-Creole)",
+    "Dieudonne": "Gift of God (French Creole tradition)",
+    "Fabienne": "Bean grower, prosperous helper",
+    "Toussaint": "All Saints' Day (Symbol of liberation)",
+    "Elodie": "Foreign riches, flower of the valley",
+    "Pierre": "Solid rock, foundation of strength",
+    "Chery": "Beloved, dear, cherished one",
+    "Kenson": "Fair son, helper of the clan",
+    "Destine": "Fate, chosen path of greatness"
+  }
+}

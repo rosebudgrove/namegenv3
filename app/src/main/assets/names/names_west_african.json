@@ -1,0 +1,26 @@
+{
+  "locale": "West African",
+  "real_names": {
+    "male": ["Kwame", "Mamadou", "Aboubacar", "Kofi", "Sekou", "Amadou", "Ousmane", "Ibrahim", "Yao", "Lamine"],
+    "female": ["Massandje", "Fatoumata", "Aminata", "Mariam", "Awa", "Kadiatou", "Bintu", "Fanta", "Diallo", "Sira"],
+    "nonbinary": ["Sasha", "Alassane", "Nene", "Kele", "Mani"]
+  },
+  "surnames": ["Traore", "Kone", "Diallo", "Keita", "Diaby", "Coulibaly", "Cisse", "Bamba", "Sow", "Barry"],
+  "procedural_roots": {
+    "prefixes": ["Mas", "Fat", "Kwa", "Mam", "Amin", "Abou", "Kad", "Sou", "Dia", "Kei"],
+    "middles": ["san", "tou", "ma", "do", "wa", "ria", "dia", "ba", "la", "ou"],
+    "suffixes": ["dje", "mata", "me", "car", "fi", "kou", "dou", "ta", "lo", "ne"]
+  },
+  "meanings": {
+    "Massandje": "Born of royalty (Regional variation)",
+    "Kwame": "Born on Saturday (Akan tradition)",
+    "Mamadou": "Praiseworthy (West African variant of Muhammad)",
+    "Fatoumata": "One who abstains, pure (Named after Fatima)",
+    "Aminata": "Trustworthy, faithful, and honest",
+    "Mariam": "Beloved, high-ranked, rebellious (Miriam variant)",
+    "Kofi": "Born on Friday (Akan tradition)",
+    "Traore": "Leader, pathfinder, guide",
+    "Kone": "Wise advisor or spiritual scholar",
+    "Diallo": "Bold, courageous, and proud"
+  }
+}

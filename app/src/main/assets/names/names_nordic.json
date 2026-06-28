@@ -1,0 +1,24 @@
+{
+  "locale": "Nordic",
+  "real_names": {
+    "male": ["Thor", "Bjorn", "Magnus", "Erik", "Odin", "Gunnar", "Lars", "Anders", "Sven", "Freyr"],
+    "female": ["Freya", "Astrid", "Sigrid", "Ingrid", "Saga", "Elin", "Solveig", "Birgitta", "Hilda", "Thyra"],
+    "nonbinary": ["Robin", "Alex", "Mika", "Jan", "Kari"]
+  },
+  "surnames": ["Larsson", "Eriksson", "Andersson", "Nielsen", "Hansen", "Johansen", "Svensson", "Karlsson", "Gustafsson", "Olsen"],
+  "procedural_roots": {
+    "prefixes": ["Tho", "Bjo", "Mag", "Eri", "Odi", "Gun", "Sol", "Sig", "Ing", "Sve"],
+    "middles": ["r", "rn", "nu", "k", "n", "nar", "vei", "ri", "gri", "ns"],
+    "suffixes": ["r", "rn", "us", "ik", "in", "ar", "g", "d", "a", "n"]
+  },
+  "meanings": {
+    "Thor": "Thunder (God of Thunder in Norse mythology)",
+    "Bjorn": "Bear (Symbol of strength)",
+    "Magnus": "Great, mighty (Latin origin)",
+    "Freya": "Lady, noble woman (Norse goddess of love/beauty)",
+    "Astrid": "Divinely beautiful",
+    "Sigrid": "Beautiful victory",
+    "Eriksson": "Son of Erik (the ruler)",
+    "Solveig": "Sun path, strength of the house"
+  }
+}
