@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Identity Suite v3 - Streamlined Name & Identity Engine</title>
+  <meta name="description" content="A premium procedural name and identity generator suite running fully locally.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Header Branding -->
+    <header>
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: var(--accent-cyan); filter: drop-shadow(0 0 4px var(--accent-cyan));">
+          <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="currentColor"/>
+          <path d="M2 17L12 22L22 17M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h1>Identity Suite</h1>
+        <span class="brand-badge">v3.0</span>
+      </div>
+    </header>
+
+    <!-- -------------------------------------------------------------
+         HOME TAB
+         ------------------------------------------------------------- -->
+    <main id="tab-home" class="tab-content active">
+      
+      <!-- Streamlined Generator Controls Dashboard -->
+      <div class="card settings-dashboard">
+        <div class="card-title">Engine Calibration</div>
+        
+        <div class="settings-grid">
+          <!-- Gender & Era Row -->
+          <div class="settings-row">
+            <div class="settings-col">
+              <label class="control-label">Gender Vibe</label>
+              <div class="segmented-control" id="gender-toggle-group">
+                <button class="segment-btn active" data-gender="surprise me">Surprise</button>
+                <button class="segment-btn" data-gender="Male">Male</button>
+                <button class="segment-btn" data-gender="Female">Female</button>
+                <button class="segment-btn" data-gender="Non-binary">NB</button>
+              </div>
+            </div>
+            
+            <div class="settings-col">
+              <label class="control-label">Era Epoch</label>
+              <select id="select-era" class="custom-select">
+                <option value="Modern">Modern Era</option>
+                <option value="1980s">Retro 1980s</option>
+                <option value="1920s">Vintage 1920s</option>
+                <option value="1800s">Historical 1800s</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Origins Row -->
+          <div class="settings-row">
+            <div class="settings-col">
+              <label class="control-label">Geographical Filters</label>
+              <button id="btn-select-origins" class="origin-selector-btn">
+                <span id="tv-selected-origins">All Regions Active</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7 10l5 5 5-5H7z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Uniqueness Slider -->
+          <div class="slider-container">
+            <div class="slider-header">
+              <span>Procedural Uniqueness</span>
+              <span id="uniqueness-value" class="slider-val">30%</span>
+            </div>
+            <input type="range" id="slider-uniqueness" min="0" max="1" step="0.05" value="0.3" class="custom-slider">
+          </div>
+
+          <!-- Phonetic Vibes -->
+          <div class="select-container">
+            <label class="control-label" style="margin-bottom: 8px; display: block;">Phonetic Vibe Filters</label>
+            <div class="chip-group">
+              <button class="chip-btn" data-vibe="Strong">Strong</button>
+              <button class="chip-btn" data-vibe="Elegant">Elegant</button>
+              <button class="chip-btn" data-vibe="Exotic">Exotic</button>
+              <button class="chip-btn" data-vibe="Short">Short</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generate Trigger -->
+      <button id="btn-generate" class="btn-generate-main">GENERATE IDENTITY</button>
+
+      <!-- Results Display Card -->
+      <div id="result-card" class="result-card card">
+        <div class="result-name" id="tv-result-name">Tap Generate</div>
+        <div class="result-metadata" id="tv-result-metadata">
+          <span class="meta-badge">Surprise Me</span>
+          <span class="meta-badge">All Regions</span>
+        </div>
+        <div class="result-meaning" id="tv-result-meaning">
+          Select parameters and click generate.
+        </div>
+
+        <!-- Full Identity parameters Teaser (Only visible when premium is active) -->
+        <div id="result-identity-teaser" class="result-teaser-box" style="display: none; position: relative; margin-top: 15px; border-top: 1px solid var(--border-light); padding-top: 15px;">
+          <div class="teaser-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div>
+              <div class="field-label" style="font-size: 0.6rem;">Date of Birth</div>
+              <span id="tv-teaser-dob" class="field-value teaser-val">-</span>
+            </div>
+            <div>
+              <div class="field-label" style="font-size: 0.6rem;">Social Security Num</div>
+              <span id="tv-teaser-ssn" class="field-value teaser-val">-</span>
+            </div>
+            <div style="grid-column: span 2;">
+              <div class="field-label" style="font-size: 0.6rem;">Physical Address</div>
+              <span id="tv-teaser-address" class="field-value teaser-val">-</span>
+            </div>
+            <div>
+              <div class="field-label" style="font-size: 0.6rem;">Phone Number</div>
+              <span id="tv-teaser-phone" class="field-value teaser-val">-</span>
+            </div>
+            <div>
+              <div class="field-label" style="font-size: 0.6rem;">Mother's Maiden Name</div>
+              <span id="tv-teaser-mother" class="field-value teaser-val">-</span>
+            </div>
+            <div style="grid-column: span 2;">
+              <div class="field-label" style="font-size: 0.6rem;">Security Question & Answer</div>
+              <span id="tv-teaser-question" class="field-value teaser-val" style="font-size: 0.75rem; display: block;">-</span>
+              <span id="tv-teaser-answer" class="field-value teaser-val" style="font-size: 0.85rem; color: var(--accent-cyan);">-</span>
+            </div>
+            <div>
+              <div class="field-label" style="font-size: 0.6rem;">Profile Username</div>
+              <span id="tv-teaser-username" class="field-value teaser-val" style="font-family: var(--font-mono);">-</span>
+            </div>
+            <div>
+              <div class="field-label" style="font-size: 0.6rem;">Matching Custody Email</div>
+              <span id="tv-teaser-email" class="field-value teaser-val" style="font-family: var(--font-mono);">-</span>
+            </div>
+            <div>
+              <div class="field-label" style="font-size: 0.6rem;">Occupation</div>
+              <span id="tv-teaser-job" class="field-value teaser-val">-</span>
+            </div>
+            <div>
+              <div class="field-label" style="font-size: 0.6rem;">Corporate Office</div>
+              <span id="tv-teaser-company" class="field-value teaser-val">-</span>
+            </div>
+            <div style="grid-column: span 2;">
+              <div class="field-label" style="font-size: 0.6rem;">Mock Financial Card</div>
+              <span id="tv-teaser-cardbrand" class="field-value teaser-val" style="font-weight: 800; color: #fff;">-</span>
+              <span id="tv-teaser-cardnum" class="field-value teaser-val" style="font-family: var(--font-mono); letter-spacing: 1px;">-</span>
+              <span id="tv-teaser-cardexp" class="field-value teaser-val" style="font-size: 0.8rem; margin-left: 8px;">-</span>
+              <span id="tv-teaser-cardcvv" class="field-value teaser-val" style="font-size: 0.8rem; margin-left: 8px;">-</span>
+            </div>
+            <div style="grid-column: span 2;">
+              <div class="field-label" style="font-size: 0.6rem;">Physical Stats & Traits</div>
+              <span id="tv-teaser-physical" class="field-value teaser-val">-</span>
+            </div>
+          </div>
+
+          <!-- Lock overlay banner for non-premium conversions -->
+          <div id="teaser-lock-overlay" class="teaser-lock-panel">
+            <div class="lock-panel-content">
+              <svg viewBox="0 0 24 24" style="width: 22px; height: 22px; fill: #ffb700; margin-bottom: 6px;"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+              <span>🔓 LOGGED UNDER PREMIUM LOCK</span>
+            </div>
+          </div>
+
+          <!-- Premium Mail Sync Actions (Only shows when unlocked) -->
+          <div class="teaser-unlocked-actions-row" style="margin-top: 15px; display: flex; gap: 8px;">
+            <button id="btn-teaser-sync-email" class="action-btn" style="background: rgba(0, 242, 254, 0.1); border-color: var(--accent-cyan); color: var(--accent-cyan); display: none;">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-.4 4.25l-7.07 4.42c-.32.2-.74.2-1.06 0L4.4 8.25c-.25-.16-.4-.43-.4-.72 0-.67.73-1.07 1.3-.72L12 11l6.7-4.19c.57-.35 1.3.05 1.3.72 0 .29-.15.56-.4.72z"/></svg>
+              Sync Live Inbox
+            </button>
+            <button id="btn-teaser-custody" class="action-btn" style="background: rgba(0, 255, 135, 0.1); border-color: var(--accent-green); color: var(--accent-green); display: none;">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+              Keep Mail Address
+            </button>
+          </div>
+        </div>
+
+        <div class="result-actions" style="margin-top: 15px;">
+          <button id="btn-save-name" class="action-btn btn-save" title="Save name to Vault">
+            <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            Save
+          </button>
+          <button id="btn-copy-name" class="action-btn" title="Copy to clipboard">
+            <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+            Copy
+          </button>
+          <button id="btn-share-name" class="action-btn" title="Download styled name card PNG">
+            <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+            Card
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- -------------------------------------------------------------
+         VAULT TAB
+         ------------------------------------------------------------- -->
+    <main id="tab-vault" class="tab-content">
+      <div class="vault-header-actions">
+        <div class="search-input-container">
+          <svg class="search-icon" viewBox="0 0 24 24">
+            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+          <input type="text" id="search-vault" class="search-input" placeholder="Search saved names...">
+        </div>
+        <button id="btn-clear-vault" class="btn-clear-vault" style="display: none;">Clear All</button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="vault-empty-state" class="empty-vault-state">
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        <p>No saved identities in your vault yet.</p>
+        <p style="font-size: 0.8rem; margin-top: 4px;">Tap the Star icon on generated results to save them here.</p>
+      </div>
+
+      <!-- Saved Names List -->
+      <div id="vault-list-container" style="display: none;">
+        <div id="vault-saved-list" class="saved-list"></div>
+      </div>
+    </main>
+
+    <!-- -------------------------------------------------------------
+         PREMIUM TAB
+         ------------------------------------------------------------- -->
+    <main id="tab-premium" class="tab-content">
+      
+      <!-- Premium PAYWALL VIEW -->
+      <div id="layout-paywall" class="paywall-container">
+        <div class="premium-shield">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+          </svg>
+        </div>
+        <h2>Unlock Premium Suite</h2>
+        <p class="paywall-desc">Unlock advanced localized developer modules. Lifetime access, one-time purchase.</p>
+
+        <div class="benefits-list">
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+            <div class="benefit-text">
+              <h3>Full Identity Generator</h3>
+              <p>Generates real address frameworks, birthdates, SSNs, and regional phone templates matching your name constraints.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v-2H7v-2h7V9H7V7h7v10z"/></svg>
+            </div>
+            <div class="benefit-text">
+              <h3>100x Bulk Exporter</h3>
+              <p>Procedurally generates 100 complete random identities conforming to active filter variables and exports directly to CSV.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+            <div class="benefit-text">
+              <h3>Temporary Email Inbox</h3>
+              <p>Fully integrated test inbox dashboard. Receives verification emails, auto-detects and extracts login security codes.</p>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-unlock-premium" class="btn-unlock-premium">UNLOCK ALL FEATURES ($4.99)</button>
+
+        <!-- Billing Sandbox Simulation Controls (Android Mock purchase flow) -->
+        <div class="dev-sandbox-card">
+          <div class="dev-sandbox-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/>
+            </svg>
+            Google Play Sandbox Controls
+          </div>
+          <div class="dev-sandbox-buttons">
+            <button id="btn-dev-unlock" class="sandbox-btn">[Dev Sandbox Unlock]</button>
+            <button id="btn-dev-lock" class="sandbox-btn">Lock Paywall</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Premium ACTIVE WORKSPACE -->
+      <div id="layout-workspace" class="premium-workspace">
+        
+        <!-- Sandbox Reset Toolbar -->
+        <div class="premium-sandbox-tools">
+          <span class="premium-sandbox-desc">🔓 SANDBOX UNLOCKED</span>
+          <button id="btn-workspace-lock" class="btn-sandbox-lock">Lock Paywall</button>
+        </div>
+
+        <!-- Section 1: Full Identity Generator -->
+        <div class="card">
+          <div class="card-title">Full Identity Compiler</div>
+          <p class="paywall-desc" style="text-align: left; margin-bottom: 15px; font-size: 0.8rem;">
+            Generates address details, SSN, and birth records matching the active generated name card.
+          </p>
+          <button id="btn-generate-full-identity" class="btn-premium-action">COMPILE IDENTITY DETAILS</button>
+          
+          <div class="identity-grid">
+            <div class="identity-field">
+              <div class="field-info">
+                <span class="field-label">Date of Birth</span>
+                <span id="tv-full-dob" class="field-value">-</span>
+              </div>
+              <button id="btn-copy-dob" class="btn-copy-field" title="Copy DOB">
+                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+              </button>
+            </div>
+            <div class="identity-field">
+              <div class="field-info">
+                <span class="field-label">Address Frame</span>
+                <span id="tv-full-address" class="field-value">-</span>
+              </div>
+              <button id="btn-copy-address" class="btn-copy-field" title="Copy Address">
+                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+              </button>
+            </div>
+            <div class="identity-field">
+              <div class="field-info">
+                <span class="field-label">Phone Prefix</span>
+                <span id="tv-full-phone" class="field-value">-</span>
+              </div>
+              <button id="btn-copy-phone" class="btn-copy-field" title="Copy Phone">
+                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+              </button>
+            </div>
+            <div class="identity-field">
+              <div class="field-info">
+                <span class="field-label">Social Security Number</span>
+                <span id="tv-full-ssn" class="field-value">-</span>
+              </div>
+              <button id="btn-copy-ssn" class="btn-copy-field" title="Copy SSN">
+                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+              </button>
+            </div>
+            <!-- Expanded fields inside Premium panel -->
+            <div class="identity-field">
+              <div class="field-info">
+                <span class="field-label">Mother's Maiden Name</span>
+                <span id="tv-full-mother" class="field-value">-</span>
+              </div>
+            </div>
+            <div class="identity-field" style="grid-column: span 1;">
+              <div class="field-info">
+                <span class="field-label">Security Question</span>
+                <span id="tv-full-question" class="field-value" style="font-size: 0.8rem;">-</span>
+                <span id="tv-full-answer" class="field-value" style="color: var(--accent-cyan); font-size: 0.9rem;">-</span>
+              </div>
+            </div>
+            <div class="identity-field">
+              <div class="field-info">
+                <span class="field-label">Online Credentials</span>
+                <span id="tv-full-username" class="field-value" style="font-family: var(--font-mono); font-size: 0.85rem;">-</span>
+                <span id="tv-full-email" class="field-value" style="font-family: var(--font-mono); font-size: 0.85rem;">-</span>
+              </div>
+            </div>
+            <div class="identity-field">
+              <div class="field-info">
+                <span class="field-label">Professional Info</span>
+                <span id="tv-full-job" class="field-value">-</span>
+                <span id="tv-full-company" class="field-value" style="font-size: 0.8rem; color: var(--text-secondary);">-</span>
+              </div>
+            </div>
+            <div class="identity-field" style="grid-column: span 1;">
+              <div class="field-info">
+                <span class="field-label">Credit Card Profile</span>
+                <span id="tv-full-card" class="field-value" style="font-family: var(--font-mono); font-size: 0.8rem;">-</span>
+              </div>
+            </div>
+            <div class="identity-field">
+              <div class="field-info">
+                <span class="field-label">Physical characteristics</span>
+                <span id="tv-full-physical" class="field-value" style="font-size: 0.85rem;">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Bulk CSV Exporter -->
+        <div class="card">
+          <div class="card-title">Bulk CSV Exporter</div>
+          <div class="exporter-row">
+            <p class="paywall-desc" style="text-align: left; margin: 0 10px 0 0; font-size: 0.8rem;">
+              Compile 100 complete random profiles (names, DOBs, SSNs, credit cards, maiden names, security answers) directly into a CSV spreadsheet.
+            </p>
+            <button id="btn-bulk-export" class="btn-premium-action btn-export">EXPORT CSV</button>
+          </div>
+        </div>
+
+        <!-- Section 3: Guerrilla Mail Client -->
+        <div class="card">
+          <div class="card-title">Temporary Guerrilla Mail</div>
+          <p class="paywall-desc" style="text-align: left; margin-bottom: 15px; font-size: 0.8rem;">
+            A quick-use temp mailbox API that receives registration and verification codes.
+          </p>
+
+          <div class="temp-email-box">
+            <!-- Mail Address Card -->
+            <div class="email-address-row">
+              <span id="tv-temp-email-address" class="email-address-text">Generating...</span>
+              <div class="email-action-group">
+                <button id="btn-copy-temp-email" class="email-btn" title="Copy email address">
+                  <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                </button>
+                <button id="btn-refresh-inbox" class="email-btn" title="Refresh inbox">
+                  <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                </button>
+                <button id="btn-reset-email" class="email-btn" title="Request new address">
+                  <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zm2.46-7.12l1.41-1.41L12 12.59l2.12-2.12 1.41 1.41L13.41 14l2.12 2.12-1.41 1.41L12 15.41l-2.12 2.12-1.41-1.41L10.59 14l-2.13-2.12zM15.5 4l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Countdown Timer Row -->
+            <div class="mailbox-timer-row" style="align-items: center; margin-bottom: 12px;">
+              <span style="font-size: 0.7rem;">Mailbox Lifespan</span>
+              <span id="tv-countdown" class="timer-val">20:00</span>
+            </div>
+
+            <!-- Lock Mailbox Subscription Custody Trigger -->
+            <button id="btn-mailbox-keep" class="action-btn" style="width: 100%; font-size: 0.8rem; margin-bottom: 20px; border-color: var(--accent-green); color: var(--accent-green); background: rgba(0, 255, 135, 0.04); font-weight: 700;">
+              👑 Keep Address Permanently ($1.99/mo)
+            </button>
+
+            <!-- Inbox Message List Header -->
+            <div class="email-list-header">
+              <span class="slider-header" style="margin: 0;">Inbox Folder</span>
+            </div>
+
+            <!-- Scrollable Inbox List -->
+            <div id="inbox-list" class="inbox-list">
+              <div class="empty-inbox-state">Mailbox empty. Awaiting verification logs...</div>
+            </div>
+
+            <!-- Sandbox Mock incoming triggers -->
+            <div class="sandbox-simulate-row">
+              <button id="btn-simulate-email" class="btn-simulate-email" style="display: none;">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-.4 4.25l-7.07 4.42c-.32.2-.74.2-1.06 0L4.4 8.25c-.25-.16-.4-.43-.4-.72 0-.67.73-1.07 1.3-.72L12 11l6.7-4.19c.57-.35 1.3.05 1.3.72 0 .29-.15.56-.4.72z"/></svg>
+                Simulate Incoming Verification Email
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- -------------------------------------------------------------
+         BOTTOM NAVIGATION BAR
+         ------------------------------------------------------------- -->
+    <nav class="bottom-nav">
+      <button id="nav-home" class="nav-item active">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        Home
+      </button>
+      <button id="nav-vault" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10H7v-2h10v2z"/></svg>
+        Vault
+      </button>
+      <button id="nav-premium" class="nav-item nav-premium">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+        Premium
+      </button>
+    </nav>
+
+  </div> <!-- End App Container -->
+
+
+  <!-- -------------------------------------------------------------
+       MODALS & DIALOGS
+       ------------------------------------------------------------- -->
+  
+  <!-- Origins Selection Dialog -->
+  <dialog id="origins-dialog" closedby="any" aria-labelledby="origins-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <span id="origins-title" class="dialog-title">Select Origins</span>
+        <button class="btn-close-dialog" onclick="document.getElementById('origins-dialog').close()" aria-label="Close dialog">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+
+      <div class="origin-search-row">
+        <input type="text" id="search-origin" class="search-input" placeholder="Search origins..." style="padding-left: 14px;">
+      </div>
+
+      <div id="dialog-origins-list" class="origins-checkbox-list">
+        <!-- Dyn contents -->
+      </div>
+
+      <button id="btn-dialog-origins-done" class="btn-dialog-submit">DONE</button>
+    </div>
+  </dialog>
+
+  <!-- Clear Vault Confirm Dialog -->
+  <dialog id="clear-confirm-dialog" closedby="any">
+    <div class="dialog-content" style="text-align: center;">
+      <h3 style="color: #fff; margin-bottom: 12px;">Clear Vault</h3>
+      <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px;">
+        Are you sure you want to permanently delete all saved identities? This action cannot be undone.
+      </p>
+      <div style="display: flex; gap: 10px;">
+        <button id="btn-confirm-clear-all" class="btn-clear-vault" style="flex: 1; display: block; border-color: #ff4b4b; background: rgba(255,75,75,0.15);">Clear All</button>
+        <button id="btn-cancel-clear-all" class="action-btn" style="flex: 1; display: block;">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Email Details Viewer Dialog -->
+  <dialog id="email-view-dialog" closedby="any" aria-labelledby="email-view-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <span id="email-view-title" class="dialog-title">Email Message</span>
+        <button id="btn-close-email-dialog" class="btn-close-dialog" aria-label="Close email dialog">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+
+      <!-- Regex highlight code alert -->
+      <div id="code-alert-container" class="code-highlight-alert" style="display: none;">
+        <div class="code-alert-left">
+          <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          Verification Code Scanner
+        </div>
+        <div id="extracted-code-badge" class="extracted-code-badge" title="Click to copy code">4820</div>
+      </div>
+
+      <div class="email-details-meta">
+        <div id="tv-dialog-sender" class="email-details-from">From: -</div>
+        <div id="tv-dialog-subject" class="email-details-subject">-</div>
+      </div>
+
+      <div id="tv-dialog-body" class="email-details-body">-</div>
+      
+      <button onclick="document.getElementById('email-view-dialog').close()" class="btn-dialog-submit">CLOSE MESSAGE</button>
+    </div>
+  </dialog>
+
+  <!-- Custody subscription Dialog -->
+  <dialog id="custody-dialog" closedby="any">
+    <div class="dialog-content" style="text-align: center;">
+      <div class="premium-shield" style="width: 60px; height: 60px; margin: 0 auto 15px;">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+      </div>
+      <h3 style="color: #fff; margin-bottom: 12px;">Inbox Permanent Custody</h3>
+      <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 24px; max-width: 320px; line-height: 1.4;">
+        Add permanent custody to this throwaway address. Halts the 20-minute expiry loop and registers this inbox indefinitely. 
+        <br><br>
+        <strong>Price: $1.99 / month</strong> (Simulated transaction).
+      </p>
+      <div style="display: flex; gap: 10px;">
+        <button id="btn-confirm-custody" class="btn-dialog-submit" style="flex: 1; background: var(--gradient-premium); color: #fff;">[Dev Subscribe]</button>
+        <button id="btn-cancel-custody" class="action-btn" style="flex: 1;">Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Floating Toast Notifications -->
+  <div id="toast-container" class="toast-container">Copied to clipboard!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
